@@ -252,6 +252,7 @@ class PromoCode(models.Model):
     def __str__(self):
         return self.code
 
+
     # --- Promo kod tekshirish ---
     def is_valid(self, user=None):
         now = timezone.now()
