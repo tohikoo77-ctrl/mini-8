@@ -1,7 +1,5 @@
-from tokenize import group
-
 from django.db import models
-from user_models import User
+from .user_models import User
 
 
 class NewsType(models.Model):
