@@ -1,5 +1,5 @@
 from django.db import models
-from main.models.user_models import User
+from .user_models import User
 
 
 class NewsType(models.Model):
