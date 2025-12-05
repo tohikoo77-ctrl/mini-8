@@ -26,3 +26,4 @@ class NewsTypeSerializer(serializers.ModelSerializer):
 
     def get_count(self, obj):
         return obj.news.count()
+
