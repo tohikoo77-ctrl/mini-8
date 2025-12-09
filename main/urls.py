@@ -1,4 +1,5 @@
 from django.urls import path
+from main.views.review_view import *
 from main.views.news_view import( NewsAPIView, NewsTypeAPIView, NewsFilterView, # NewsType CRUD
     NewsTypeListAPIView,
     NewsTypeCreateAPIView,
@@ -35,4 +36,15 @@ urlpatterns = [
     path('crud/news/<int:pk>/detail/', NewsDetailAPIView.as_view(), name='crud-news-detail'),
     path('crud/news/<int:pk>/update/', NewsUpdateAPIView.as_view(), name='crud-news-update'),
     path('crud/news/<int:pk>/delete/', NewsDeleteAPIView.as_view(), name='crud-news-delete'),
+]
+
+
+
+################ review crud#######
+
+urlpatterns += [
+    path('reviews/', ReviewListCreateAPIView.as_view(), name='review-list'),
+    path('reviews/<int:pk>/', ReviewDetailAPIView.as_view(), name='review-detail'),
+    path('reviews/<int:pk>/update/', ReviewUpdateAPIView.as_view(), name='review-update'),
+    path('reviews/<int:pk>/delete/', ReviewDeleteAPIView.as_view(), name='review-delete'),
 ]
