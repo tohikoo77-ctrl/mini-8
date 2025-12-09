@@ -1,8 +1,7 @@
 from django.urls import path
-from main.views.register_view import RegisterAPI,index,VerifyOTPAPI
+from main.views.news_view import NewsAPIView, NewsTypeAPIView
 
 urlpatterns = [
-    path('', index, name="home"),
-    path("register/", RegisterAPI.as_view(), name="register"),
-    path("verify-otp/", VerifyOTPAPI.as_view()),
+    path('news/', NewsAPIView.as_view()),
+    path('newstype/', NewsTypeAPIView.as_view())
 ]
