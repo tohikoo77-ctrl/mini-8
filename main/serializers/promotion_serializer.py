@@ -1,7 +1,8 @@
 from rest_framework import serializers
-from main.models import Aksiya
+from ..models import Promotion
 
-class AksiyaSerializer(serializers.ModelSerializer):
+
+class PromotionSerializer(serializers.ModelSerializer):
     class Meta:
-        model = Aksiya
+        model = Promotion
         fields = "__all__"

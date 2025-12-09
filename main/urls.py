@@ -1,10 +1,14 @@
-from django.urls import path
-from .views.otziv_crud_view import ReviewListCreateView, ReviewDetailView
+from django.urls import path, include
+from rest_framework.routers import DefaultRouter
+router = DefaultRouter()
+from .views.likedproduct_crud_view import LikedProductViewSetAPI
 from .views.promotion_views import PromotionList, PromotionDetail
-
+from main.views.news_view import NewsAPIView, NewsTypeAPIView
+router.register('likedproducts', LikedProductViewSetAPI)
 urlpatterns = [
-    path('reviews/', ReviewListCreateView.as_view(), name='review-list'),
-    path('reviews/<int:pk>/', ReviewDetailView.as_view(), name='review-detail'),
     path('promotions/', PromotionList.as_view(), name='promotion-list'),
     path('promotions/<int:pk>/', PromotionDetail.as_view(), name='promotion-detail'),
+    path('news/', NewsAPIView.as_view()),
+    path('newstype/', NewsTypeAPIView.as_view()),
+    path('', include(router.urls)),
 ]

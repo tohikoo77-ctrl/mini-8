@@ -1,0 +1,1 @@
+from .promotion_serializer import PromotionSerializer

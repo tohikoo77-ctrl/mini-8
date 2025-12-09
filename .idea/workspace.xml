@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="214b638b-734c-4dc8-b2d4-67aea5e46c68" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/main/serializers/news_serializer.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/main/views/news_view.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/media/news/main/Снимок_экрана_2025-12-04_в_11.48.22.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/media/news/main/Снимок_экрана_2025-12-04_в_11.58.53.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/media/news/main/Снимок_экрана_2025-12-04_в_11_tiBSiYY.48.22.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/.gitignore" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/inspectionProfiles/profiles_settings.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/mini-group-8.iml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/modules.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/vcs.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/config/settings.py" beforeDir="false" afterPath="$PROJECT_DIR$/config/settings.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/main/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/main/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/main/admin.py" beforeDir="false" afterPath="$PROJECT_DIR$/main/admin.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/main/models/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/main/models/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/main/models/promotion_models.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/main/serializers/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/main/serializers/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/main/serializers/otziv_crud_serializer.py" beforeDir="false" afterPath="$PROJECT_DIR$/main/serializers/likedproduct_crud_serializer.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/main/serializers/promotion_serializer.py" beforeDir="false" afterPath="$PROJECT_DIR$/main/serializers/promotion_serializer.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/main/urls.py" beforeDir="false" afterPath="$PROJECT_DIR$/main/urls.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/main/views/otziv_crud_view.py" beforeDir="false" afterPath="$PROJECT_DIR$/main/views/likedproduct_crud_view.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/main/views/promotion_views.py" beforeDir="false" afterPath="$PROJECT_DIR$/main/views/promotion_views.py" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Python Script" />
+      </list>
+    </option>
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 6
+}</component>
+  <component name="ProjectId" id="36NZ7VtQYmoUAI8xYLuZKGnrTDS" />
+  <component name="ProjectLevelVcsManager">
+    <ConfirmationsSetting value="2" id="Add" />
+  </component>
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "git-widget-placeholder": "Merging hadicha",
+    "last_opened_file_path": "/Users/hadicha/myprojects/mini-group-8/main/views"
+  }
+}]]></component>
+  <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/main/views" />
+    </key>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-python-sdk-4e2b1448bda8-9a97661f3031-com.jetbrains.pycharm.pro.sharedIndexes.bundled-PY-252.27397.106" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="214b638b-734c-4dc8-b2d4-67aea5e46c68" name="Changes" comment="" />
+      <created>1764848822876</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1764848822876</updated>
+    </task>
+    <servers />
+  </component>
+</project>
