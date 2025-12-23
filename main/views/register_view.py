@@ -25,16 +25,16 @@ class RegisterAPI(APIView):
         serializer = RegisterSerializer(data=request.data)
 
         if serializer.is_valid():
-            user = serializer.save()
+            # serializer.save() endi dict qaytaradi, User yaratmaydi
+            data = serializer.save()
             return Response({
                 "success": True,
                 "message": "Ro‘yxatdan o‘tildi! Emailga OTP yuborildi.",
-                "email": user.email,
-                "username": user.username
+                "email": data["email"],
+                "username": data["username"]
             }, status=status.HTTP_201_CREATED)
 
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
-
 
 
 class VerifyOTPAPI(APIView):
@@ -78,16 +78,26 @@ class VerifyOTPAPI(APIView):
         # To‘g‘ri bo‘lsa → tasdiqlaymiz
         otp_obj.confirm()
 
-        # Foydalanuvchini active qilamiz (xohlasang o‘chirish mumkin)
-        user = User.objects.get(username=username)
+        # Agar user hali bazada bo‘lmasa, yaratamiz
+        user, created = User.objects.get_or_create(
+            username=username,
+            defaults={
+                "email": otp_obj.extra["email"],
+                "full_name": otp_obj.extra.get("full_name", ""),
+                "phone": otp_obj.extra.get("phone", ""),
+                "region": otp_obj.extra.get("region", "")
+            }
+        )
+
+        # Passwordni set qilamiz va active qilamiz
+        user.set_password(otp_obj.extra.get("password", "defaultpassword"))
         user.is_active = True
-        user.save(update_fields=['is_active'])
+        user.save()
 
         return Response({
             "success": True,
             "message": "OTP muvaffaqiyatli tasdiqlandi!"
         }, status=200)
-
 
 
 def index(request):

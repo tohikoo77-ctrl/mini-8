@@ -63,26 +63,24 @@ class Otp(models.Model):
     created = models.DateTimeField(auto_now_add=True)
 
     def check_date(self):
+        """3 minut amal qilish"""
         now = timezone.now()
-        if (now - self.created).total_seconds() >= 3 * 60:
-            return False
-        return True
+        return (now - self.created).total_seconds() < 3 * 60
 
     def increment_tries(self):
+        """Xato 3 martaga yetganda exp bo‘ladi"""
         self.tries += 1
         if self.tries >= 3:
-            self.is_expired = True
-        self.save(update_fields=['tries', 'is_expired'])
+            self.is_exp = True
+        self.save(update_fields=['tries', 'is_exp'])
 
     def confirm(self):
-        self.is_confirmed = True
-        self.is_expired = True
-        self.save(update_fields=['is_confirmed', 'is_expired'])
+        """Kod tasdiqlandi"""
+        self.is_conf = True
+        self.is_exp = True
+        self.save(update_fields=['is_conf', 'is_exp'])
 
     def save(self, *args, **kwargs):
-        if self.is_confirmed:
-            self.is_expired = True
+        if self.is_conf:
+            self.is_exp = True
         super().save(*args, **kwargs)
-
-    def __str__(self):
-        return f"{self.user.username} — {self.key}"
