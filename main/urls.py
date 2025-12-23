@@ -4,6 +4,7 @@ router = DefaultRouter()
 from .views.likedproduct_crud_view import LikedProductViewSetAPI
 from .views.promotion_views import PromotionList, PromotionDetail
 from main.views.news_view import NewsAPIView, NewsTypeAPIView
+from .views import ChangePasswordView
 router.register('likedproducts', LikedProductViewSetAPI)
 urlpatterns = [
     path('promotions/', PromotionList.as_view(), name='promotion-list'),
@@ -11,4 +12,5 @@ urlpatterns = [
     path('news/', NewsAPIView.as_view()),
     path('newstype/', NewsTypeAPIView.as_view()),
     path('', include(router.urls)),
+    path('user/changepassword/', ChangePasswordView.as_view()),
 ]
