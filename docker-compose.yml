@@ -1,0 +1,13 @@
+version: "3.13"
+
+services:
+  web:
+    build: .
+    container_name: django_api
+    command: python manage.py runserver 0.0.0.0:8000
+    ports:
+      - "8000:8000"
+    volumes:
+      - .:/main
+    env_file:
+      - .env
