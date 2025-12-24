@@ -13,42 +13,8 @@ router = DefaultRouter()
 from .views.likedproduct_crud_view import LikedProductViewSetAPI
 from .views.promotion_views import PromotionList, PromotionDetail
 from main.views.news_view import NewsAPIView, NewsTypeAPIView
+from .views import ChangePasswordView
 router.register('likedproducts', LikedProductViewSetAPI)
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 urlpatterns = [
@@ -60,11 +26,6 @@ urlpatterns = [
     path('regis/', RegisterAPI.as_view(), name='register'),
     path('Otp/', VerifyOTPAPI.as_view(), name='Otp'),
     path("", index , name="home")
-
-]
-
-
-=======
     path('', include(router.urls)),
 ]
->>>>>>> 3083d24bb81bc0be80fd2adffbc3c76feea1b950
+
