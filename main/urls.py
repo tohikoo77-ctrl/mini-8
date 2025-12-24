@@ -1,3 +1,12 @@
+
+
+
+from django.urls import path
+from main.views.news_view import NewsAPIView, NewsTypeAPIView
+from main.views.register_view import RegisterAPI, VerifyOTPAPI,index
+
+
+
 from django.urls import path, include
 from rest_framework.routers import DefaultRouter
 router = DefaultRouter()
@@ -6,11 +15,17 @@ from .views.promotion_views import PromotionList, PromotionDetail
 from main.views.news_view import NewsAPIView, NewsTypeAPIView
 from .views import ChangePasswordView
 router.register('likedproducts', LikedProductViewSetAPI)
+
+
 urlpatterns = [
     path('promotions/', PromotionList.as_view(), name='promotion-list'),
     path('promotions/<int:pk>/', PromotionDetail.as_view(), name='promotion-detail'),
     path('news/', NewsAPIView.as_view()),
     path('newstype/', NewsTypeAPIView.as_view()),
+
+    path('regis/', RegisterAPI.as_view(), name='register'),
+    path('Otp/', VerifyOTPAPI.as_view(), name='Otp'),
+    path("", index , name="home")
     path('', include(router.urls)),
-    path('user/changepassword/', ChangePasswordView.as_view()),
 ]
+
