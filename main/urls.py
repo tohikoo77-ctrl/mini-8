@@ -1,50 +1,37 @@
 from django.urls import path, include
 from rest_framework.routers import DefaultRouter
 
-from main.views.aksiya import PromotionListAPIView, PromotionDetailAPIView
-from main.views.news import NewsListApi, NewsDetailApi
-from main.views.login_out import SendOTPView, LoginView, LogoutView, PasswordResetRequestView, PasswordResetConfirmView
-from main.views.adress import UserAddressListCreateAPIView, UserAddressDetailAPIView
-from main.views.news_view import NewsAPIView, NewsTypeAPIView
-from main.views.register_view import RegisterAPI, VerifyOTPAPI, index
 from .views.likedproduct_crud_view import LikedProductViewSetAPI
 from .views.promotion_views import PromotionList, PromotionDetail
-from .views import ChangePasswordView
+from main.views.news_view import NewsAPIView, NewsTypeAPIView
+from main.views.product_list import ProductViewSet
+from main.views.category_list import CategoryListAPIView
+from main.views.product_sravneniya import ProductCompareAPIView
+from main.views.user_views import UserProfileUpdateAPIView  # Update view
 
 router = DefaultRouter()
 router.register('likedproducts', LikedProductViewSetAPI)
+router.register('products', ProductViewSet)  # Product list & detail
 
 urlpatterns = [
     # Promotions
-    path("promotions/", PromotionListAPIView.as_view()),
-    path("promotions/<int:id>/", PromotionDetailAPIView.as_view()),
     path('promotions/', PromotionList.as_view(), name='promotion-list'),
     path('promotions/<int:pk>/', PromotionDetail.as_view(), name='promotion-detail'),
-
     # News
-    path("news/", NewsListApi.as_view()),
-    path("news/<int:id>/", NewsDetailApi.as_view()),
     path('news/', NewsAPIView.as_view()),
     path('newstype/', NewsTypeAPIView.as_view()),
 
-    # Auth
-    path("auth/send-otp/", SendOTPView.as_view()),
-    path("auth/login/", LoginView.as_view()),
-    path("auth/logout/", LogoutView.as_view()),
+    # Product comparison
+    path('products/compare/', ProductCompareAPIView.as_view(), name='product-compare'),
 
-    # Password reset
-    path("auth/password-reset/request/", PasswordResetRequestView.as_view()),
-    path("auth/password-reset/confirm/", PasswordResetConfirmView.as_view()),
+    # Category list
+    path('categories/', CategoryListAPIView.as_view(), name='category-list'),
 
-    # Addresses
-    path("addresses/", UserAddressListCreateAPIView.as_view()),
-    path("addresses/<int:id>/", UserAddressDetailAPIView.as_view()),
+    # User profile update
+    path('profile/update/', UserProfileUpdateAPIView.as_view(), name='profile-update'),
 
-    # Register / OTP
-    path('regis/', RegisterAPI.as_view(), name='register'),
-    path('Otp/', VerifyOTPAPI.as_view(), name='Otp'),
-    path("", index , name="home"),
 
-    # Router
-    path('', include(router.urls)),
+    # Router (likedproducts, products)
+    path('', include(router.urls)),  # Router har doim ohirida bo‘lishi kerak
 ]
+
