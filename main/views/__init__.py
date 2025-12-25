@@ -1,0 +1,1 @@
+from .update_password import ChangePasswordView
