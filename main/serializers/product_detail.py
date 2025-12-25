@@ -4,4 +4,4 @@ from main.models import Product
 class ProductDetailSerializer(serializers.ModelSerializer):
     class Meta:
         model = Product
-        fields = '__all__'  # yoki list qilishingiz mumkin: ['id', 'name', 'price', 'category', 'brand', 'description']
+        fields = '__all__'

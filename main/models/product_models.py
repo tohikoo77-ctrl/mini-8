@@ -1,8 +1,10 @@
+from datetime import datetime
+
 from django.db import models
 from django.utils.text import slugify
 from .user_models import User
 from django.utils import timezone
-
+import datetime
 
 # ==========================================
 # Kategoriya modeli 
@@ -13,6 +15,7 @@ class Category(models.Model):
     name = models.CharField(max_length=200)
     image = models.ImageField(upload_to="categories/", blank=True, null=True)
     slug = models.SlugField(unique=True)
+    created_at = models.DateTimeField(auto_now_add=True)
 
     def save(self, *args, **kwargs):
         if not self.slug:

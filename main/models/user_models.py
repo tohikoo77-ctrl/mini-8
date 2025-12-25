@@ -31,9 +31,10 @@ class CustomUserManager(BaseUserManager):
 
 
 class User(AbstractBaseUser, PermissionsMixin):
+
     username = models.CharField(max_length=100,unique=True,verbose_name=("Username"))
     email = models.EmailField(unique=True,verbose_name=("Email"))
-    full_name = models.CharField( max_length=200, blank=True, null=True, verbose_name=("Full Name"))
+    first_name = models.CharField( max_length=200, blank=True, null=True, verbose_name=("Full Name"))
     phone = models.CharField( max_length=20, blank=True, null=True, verbose_name=("Telefon raqam"))
     region = models.CharField( max_length=100, blank=True, null=True, verbose_name=_("Hudud"))
 

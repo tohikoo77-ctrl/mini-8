@@ -1,0 +1,28 @@
+from rest_framework import generics
+from rest_framework.viewsets import ModelViewSet
+from rest_framework.exceptions import PermissionDenied
+from rest_framework.response import Response
+from rest_framework.views import APIView
+
+from ..models.product_models import LikedProduct
+from ..serializers.likedproduct_crud_serializer import LikedProductSerializer
+
+# list + create  (get, post)
+class LikedProductViewSetAPI(ModelViewSet):
+    queryset = LikedProduct.objects.all()
+    serializer_class = LikedProductSerializer
+
+    #
+    # def post(self, request, *args, **kwargs):
+    #     serializer = ReviewSerializer(data=request.data)
+    #     if serializer.is_valid():
+    #         serializer.save(author=request.user)
+    #         return Response(serializer.data, status=201)
+    #     return Response(serializer.errors, status=400)
+    #
+    # def perform_create(self, serializer):
+    #     if self.request.user.is_authenticated:
+    #         serializer.save(author=self.request.user)
+    #     else:
+    #         raise PermissionDenied("Review yaratish uchun ro'yxatdan o'tgan bo'lishingiz kerak")
+    #     serializer.save(author=self.request.user)

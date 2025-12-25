@@ -1,1 +1,1 @@
-from .product_list import ProductListSerializer
+from .promotion_serializer import PromotionSerializer
