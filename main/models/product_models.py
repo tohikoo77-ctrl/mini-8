@@ -149,7 +149,7 @@ class Cart(models.Model):
         return sum(item.total_price() for item in self.items.all())
 
     def __str__(self):
-        return f"Cart of {self.user.username}"
+        return f"Cart of {self.user.full_name or self.user.phone}"
 
 
 class CartItem(models.Model):
@@ -306,7 +306,7 @@ class PromoCodeUsage(models.Model):
     used_at = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
-        return f"{self.user.username} used {self.promocode.code} at {self.used_at}"
+        return f"{self.user.full_name or self.user.phone} used {self.promocode.code} at {self.used_at}"
 
 
 # ==========================================
@@ -329,7 +329,7 @@ class Review(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
-        return f"Review by {self.author.username} for {self.product.name}"
+        return f"Review by {self.author.full_name or self.user.phone} for {self.product.name}"
 
 # ===========================================
 # liked products modeli  
@@ -343,4 +343,33 @@ class LikedProduct(models.Model):
 
 
     def __str__(self):
-        return f"{self.user.username} likes {self.product.name}"
+        return f"{self.user.full_name or self.user.phone} likes {self.product.name}"
+    
+
+# ===========================================
+# User adress modeli  
+# ============================================
+
+
+class UserAddress(models.Model):
+    user = models.ForeignKey(User,on_delete=models.CASCADE,related_name="addresses")
+    title = models.CharField(max_length=100,help_text="Masalan: Uy, Ishxona")
+    region = models.CharField(max_length=100)
+    city = models.CharField(max_length=100)
+    street = models.CharField(max_length=255)
+    house = models.CharField(max_length=50, blank=True, null=True)
+    apartment = models.CharField(max_length=50, blank=True, null=True)
+
+    comment = models.TextField(blank=True, null=True)
+
+    is_default = models.BooleanField(default=False)
+
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def save(self, *args, **kwargs):
+        if self.is_default:
+            UserAddress.objects.filter(user=self.user,is_default=True).update(is_default=False)
+        super().save(*args, **kwargs)
+
+    def __str__(self):
+        return f"{self.user.phone or self.user.full_name} — {self.title}"
