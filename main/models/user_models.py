@@ -33,7 +33,7 @@ class User(AbstractBaseUser, PermissionsMixin):
     email = models.EmailField(unique=True,verbose_name=("Email"))
     first_name = models.CharField( max_length=200, blank=True, null=True, verbose_name=("Full Name"))
     phone = models.CharField( max_length=20, blank=True, null=True, verbose_name=("Telefon raqam"))
-    region = models.CharField( max_length=100, blank=True, null=True, verbose_name=_("Hudud"))
+    region = models.CharField( max_length=100, blank=True, null=True, verbose_name=("Hudud"))
 
     is_staff = models.BooleanField(default=False,)
     is_active = models.BooleanField(default=True,)
@@ -41,23 +41,25 @@ class User(AbstractBaseUser, PermissionsMixin):
 
     objects = CustomUserManager()
 
-    USERNAME_FIELD = "phone"
     USERNAME_FIELD = "username"
     REQUIRED_FIELDS = ["email"]
+
+    @property
+    def full_name(self):
+        """full_name property - first_name ni qaytaradi"""
+        return self.first_name or ""
 
     def __str__(self):
         if self.full_name:
             return self.full_name
-        return self.phone
+        return self.phone or self.username
 
 
  
 
 
 class Otp(models.Model):
-    user = models.ForeignKey(User, on_delete=models.CASCADE, related_name="otps")
-class Otp(models.Model):
-    user = models.CharField(max_length=100)
+    user = models.CharField(max_length=100)  # Username yoki phone
     key = models.CharField(max_length=15)
     tries = models.SmallIntegerField(default=0)
 
@@ -74,20 +76,10 @@ class Otp(models.Model):
 
     created = models.DateTimeField(auto_now_add=True)
 
-
-    def check_date(self):
-        """OTP muddati 3 daqiqa"""
-        now = timezone.now()
-        if (now - self.created).total_seconds() >= 180:
-            self.is_exp = True
-            self.save(update_fields=["is_exp"])
-            return False
-        return True
     def check_date(self):
         """3 minut amal qilish"""
         now = timezone.now()
         return (now - self.created).total_seconds() < 3 * 60
-
 
     def increment_tries(self):
         """3 marta noto'g'ri kiritsa bloklanadi"""
@@ -95,19 +87,6 @@ class Otp(models.Model):
         if self.tries >= 3:
             self.is_exp = True
         self.save(update_fields=["tries", "is_exp"])
-
-
-    def confirm(self):
-        """Kod tasdiqlansa"""
-        self.is_conf = True
-        self.is_exp = True
-        self.save(update_fields=["is_conf", "is_exp"])
-
-        """Xato 3 martaga yetganda exp bo‘ladi"""
-        self.tries += 1
-        if self.tries >= 3:
-            self.is_exp = True
-        self.save(update_fields=['tries', 'is_exp'])
 
     def confirm(self):
         """Kod tasdiqlandi"""
@@ -121,5 +100,4 @@ class Otp(models.Model):
         super().save(*args, **kwargs)
 
     def __str__(self):
-        return f"{self.user.phone} — {self.key} ({self.get_by_display()})"
-        super().save(*args, **kwargs)
+        return f"{self.user} — {self.key} ({self.get_by_display()})"

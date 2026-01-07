@@ -45,8 +45,8 @@ class NewsTypeAdmin(admin.ModelAdmin):
 
 @admin.register(User)
 class UserAdmin(admin.ModelAdmin):
-    list_display = ("phone", "full_name", "email", "is_staff", "is_active", "date_joined")
-    search_fields = ("phone", "full_name", "email")
+    list_display = ("username", "phone", "first_name", "email", "is_staff", "is_active", "date_joined")
+    search_fields = ("username", "phone", "first_name", "email")
     list_filter = ("is_staff", "is_active")
 
 

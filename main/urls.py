@@ -8,12 +8,16 @@ from main.views.product_list import ProductViewSet
 from main.views.category_list import CategoryListAPIView
 from main.views.product_sravneniya import ProductCompareAPIView
 from main.views.user_views import UserProfileUpdateAPIView  # Update view
+from main.views.home_view import HomePageAPIView
 
 router = DefaultRouter()
 router.register('likedproducts', LikedProductViewSetAPI)
 router.register('products', ProductViewSet)  # Product list & detail
 
 urlpatterns = [
+    # Home page
+    path('home/', HomePageAPIView.as_view(), name='home-page'),
+    
     # Promotions
     path('promotions/', PromotionList.as_view(), name='promotion-list'),
     path('promotions/<int:pk>/', PromotionDetail.as_view(), name='promotion-detail'),
@@ -32,6 +36,6 @@ urlpatterns = [
 
 
     # Router (likedproducts, products)
-    path('', include(router.urls)),  # Router har doim ohirida bo‘lishi kerak
+    path('', include(router.urls)),  # Router har doim ohirida bo'lishi kerak
 ]
 
