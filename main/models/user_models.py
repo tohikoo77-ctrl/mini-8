@@ -1,43 +1,42 @@
 from django.db import models
 from django.contrib.auth.models import AbstractBaseUser, PermissionsMixin, BaseUserManager
 from django.utils import timezone
-from django.utils.translation import gettext_lazy as _
+
+
 
 
 class CustomUserManager(BaseUserManager):
-    def create_user(self, username, email, password=None, **extra_fields):
-        if not username:
-            raise ValueError("Username majburiy")
-        if not email:
-            raise ValueError("Email majburiy")
+    def create_user(self, phone, password=None, **extra_fields):
+        if not phone:
+            raise ValueError("Telefon raqam majburiy")
 
-        email = self.normalize_email(email)
-        user = self.model(username=username, email=email, **extra_fields)
+        user = self.model(
+            phone=phone,
+            **extra_fields
+        )
         user.set_password(password)
         user.save(using=self._db)
         return user
 
-    def create_superuser(self, username, email, password=None, **extra_fields):
-        extra_fields.setdefault('is_staff', True)
-        extra_fields.setdefault('is_superuser', True)
 
-        if extra_fields.get('is_staff') is not True:
-            raise ValueError('SuperUser uchun is_staff=True bolishi kerak.')
-        if extra_fields.get('is_superuser') is not True:
-            raise ValueError('SuperUser uchun is_superuser=True bolishi kerak.')
+    def create_superuser(self, phone, password=None, **extra_fields):
+        extra_fields.setdefault("is_staff", True)
+        extra_fields.setdefault("is_superuser", True)
 
-        return self.create_user(username, email, password, **extra_fields)
+        return self.create_user(phone, password, **extra_fields)
+
 
 
 class User(AbstractBaseUser, PermissionsMixin):
-    username = models.CharField(max_length=100, unique=True, verbose_name=("Username"))
-    email = models.EmailField(unique=True, verbose_name=("Email"))
-    full_name = models.CharField(max_length=200, blank=True, null=True, verbose_name=("Full Name"))
-    phone = models.CharField(max_length=20, blank=True, null=True, verbose_name=("Telefon raqam"))
-    region = models.CharField(max_length=100, blank=True, null=True, verbose_name=_("Hudud"))
 
-    is_staff = models.BooleanField(default=False, )
-    is_active = models.BooleanField(default=True, )
+    username = models.CharField(max_length=100,unique=True,verbose_name=("Username"))
+    email = models.EmailField(unique=True,verbose_name=("Email"))
+    first_name = models.CharField( max_length=200, blank=True, null=True, verbose_name=("Full Name"))
+    phone = models.CharField( max_length=20, blank=True, null=True, verbose_name=("Telefon raqam"))
+    region = models.CharField( max_length=100, blank=True, null=True, verbose_name=("Hudud"))
+
+    is_staff = models.BooleanField(default=False,)
+    is_active = models.BooleanField(default=True,)
     date_joined = models.DateTimeField(default=timezone.now)
 
     objects = CustomUserManager()
@@ -45,21 +44,36 @@ class User(AbstractBaseUser, PermissionsMixin):
     USERNAME_FIELD = "username"
     REQUIRED_FIELDS = ["email"]
 
+    @property
+    def full_name(self):
+        """full_name property - first_name ni qaytaradi"""
+        return self.first_name or ""
+
     def __str__(self):
-        return self.username
+        if self.full_name:
+            return self.full_name
+        return self.phone or self.username
+
+
+ 
 
 
 class Otp(models.Model):
-    user = models.CharField(max_length=100)
+    user = models.CharField(max_length=100)  # Username yoki phone
     key = models.CharField(max_length=15)
     tries = models.SmallIntegerField(default=0)
+
     by = models.CharField(max_length=10, choices=[
         ("login", "Logindan"),
-        ("regis", "Registerdan")
+        ("regis", "Registerdan"),
+        ("forget", "Parol tiklash")
     ])
+
     extra = models.JSONField(default=dict)
-    is_exp = models.BooleanField(default=False)
-    is_conf = models.BooleanField(default=False)
+
+    is_exp = models.BooleanField(default=False)   
+    is_conf = models.BooleanField(default=False)  
+
     created = models.DateTimeField(auto_now_add=True)
 
     def check_date(self):
@@ -68,11 +82,11 @@ class Otp(models.Model):
         return (now - self.created).total_seconds() < 3 * 60
 
     def increment_tries(self):
-        """Xato 3 martaga yetganda exp bo‘ladi"""
+        """3 marta noto'g'ri kiritsa bloklanadi"""
         self.tries += 1
         if self.tries >= 3:
             self.is_exp = True
-        self.save(update_fields=['tries', 'is_exp'])
+        self.save(update_fields=["tries", "is_exp"])
 
     def confirm(self):
         """Kod tasdiqlandi"""
@@ -84,3 +98,6 @@ class Otp(models.Model):
         if self.is_conf:
             self.is_exp = True
         super().save(*args, **kwargs)
+
+    def __str__(self):
+        return f"{self.user} — {self.key} ({self.get_by_display()})"
