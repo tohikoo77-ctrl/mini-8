@@ -9,6 +9,7 @@ from main.views.adress import UserAddressListCreateAPIView, UserAddressDetailAPI
 from main.views.news_view import NewsTypeAPIView
 from main.views.register_view import RegisterAPI
 from .views.likedproduct_crud_view import LikedProductViewSetAPI
+from .views.product_list import ProductViewSet
 
 
 router = DefaultRouter()
