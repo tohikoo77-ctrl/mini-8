@@ -2,6 +2,7 @@ from rest_framework import serializers
 from django.contrib.auth import get_user_model
 import random
 from main.models import Otp
+from main.utils import generate_otp, send_otp_to_email
 
 
 User = get_user_model()
@@ -38,7 +39,24 @@ class SendOTPSerializer(serializers.Serializer):
         )
 
         # bu yerda email yuboriladi
-        # send_email(email, f"Login kodi: {code}")
+        
+        def send_code(self, validated_data):
+            otp_code = generate_otp()
+            otp = Otp.objects.create(
+                user=validated_data["username"],
+                key=otp_code,
+                by="login",
+                extra={
+                    "email": validated_data["email"],
+                    "password": validated_data["password"],
+                    "full_name": validated_data.get("full_name", ""),
+                    "phone": validated_data.get("phone", ""),
+                    "region": validated_data.get("region", "")
+                }
+            )
+
+            send_otp_to_email(validated_data["email"], otp_code)
+            return {"username": validated_data["username"], "email": validated_data["email"]}
 
         return {
             "message": "Tasdiqlash kodi emailingizga yuborildi!",

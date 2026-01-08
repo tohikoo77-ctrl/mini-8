@@ -1,6 +1,5 @@
 from rest_framework import serializers
 from main.models.user_models import User, Otp
-from validate_email import validate_email
 from main.utils import generate_otp, send_otp_to_email
 from django.utils import timezone
 import time
