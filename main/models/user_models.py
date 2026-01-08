@@ -34,8 +34,8 @@ class User(AbstractBaseUser, PermissionsMixin):
     phone = models.CharField(max_length=20, unique=True, blank=True, null=True, verbose_name=("Telefon raqam"))
     region = models.CharField(max_length=100, blank=True, null=True, verbose_name=("Hudud"))
 
-    is_staff = models.BooleanField(default=False, )
-    is_active = models.BooleanField(default=True, )
+    is_staff = models.BooleanField(default=False,)
+    is_active = models.BooleanField(default=True,)
     date_joined = models.DateTimeField(default=timezone.now)
 
     objects = CustomUserManager()
@@ -43,10 +43,15 @@ class User(AbstractBaseUser, PermissionsMixin):
     USERNAME_FIELD = "phone"
     REQUIRED_FIELDS = ["email"]
 
+    @property
+    def full_name(self):
+        """full_name property - first_name ni qaytaradi"""
+        return self.first_name or ""
+
     def __str__(self):
         if self.full_name:
             return self.full_name
-        return self.phone
+        return self.phone or self.username
 
 
  

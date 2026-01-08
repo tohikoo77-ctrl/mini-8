@@ -13,6 +13,7 @@ from .views.likedproduct_crud_view import LikedProductViewSetAPI
 
 router = DefaultRouter()
 router.register('likedproducts', LikedProductViewSetAPI)
+router.register('products', ProductViewSet)  # Product list & detail
 
 urlpatterns = [
     path("", include(router.urls)),
@@ -40,3 +41,4 @@ urlpatterns = [
     path("addresses/", UserAddressListCreateAPIView.as_view()),
     path("addresses/<int:pk>/", UserAddressDetailAPIView.as_view()),
 ]
+

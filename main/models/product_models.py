@@ -1,8 +1,10 @@
+from datetime import datetime
+
 from django.db import models
 from django.utils.text import slugify
 from .user_models import User
 from django.utils import timezone
-
+import datetime
 
 # ==========================================
 # Kategoriya modeli 
@@ -13,6 +15,7 @@ class Category(models.Model):
     name = models.CharField(max_length=200)
     image = models.ImageField(upload_to="categories/", blank=True, null=True)
     slug = models.SlugField(unique=True)
+    created_at = models.DateTimeField(auto_now_add=True)
 
     def save(self, *args, **kwargs):
         if not self.slug:
@@ -323,13 +326,14 @@ class Review(models.Model):
         ("5", "A'lo"),
     ]    
     
+    product = models.ForeignKey(Product, on_delete=models.CASCADE, related_name="reviews")
     author = models.ForeignKey(User, on_delete=models.CASCADE, related_name="product_reviews")
     rating = models.CharField(max_length=1,choices=BAHOLAR)  # 1 dan 5 gacha
     comment = models.TextField(blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
-        return f"Review by {self.author.full_name or self.user.phone} for {self.product.name}"
+        return f"Review by {self.author.full_name or self.author.phone or self.author.username} for {self.product.name}"
 
 # ===========================================
 # liked products modeli  
