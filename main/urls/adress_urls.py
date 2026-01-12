@@ -3,7 +3,7 @@ from main.views.adress import (
     UserAddressListCreateAPIView,
     UserAddressDetailAPIView,
 )
-
+print('12')
 urlpatterns = [
     # Address list + create
     path(

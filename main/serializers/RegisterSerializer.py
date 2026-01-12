@@ -1,87 +1,88 @@
+# serializers.py
 from rest_framework import serializers
-from main.models.user_models import User, Otp
-from main.utils import generate_otp, send_otp_to_email
-from django.utils import timezone
-import time
+from django.core.mail import send_mail
+import random
+
+from main.models import User, Otp
 
 
-class RegisterSerializer(serializers.ModelSerializer):
-    password = serializers.CharField(write_only=True, min_length=6)
+class registerSerializer(serializers.Serializer):
+    username = serializers.CharField()
+    phone = serializers.CharField()
+    email = serializers.EmailField()
+    password = serializers.CharField(write_only=True)
 
-    class Meta:
-        model = User
-        fields = ["username", "email", "password", "full_name", "phone", "region"]
+    def validate(self, attrs):
+        if User.objects.filter(phone=attrs['phone']).exists():
+            raise serializers.ValidationError("Bu telefon allaqachon ro‘yxatdan o‘tgan")
 
-    # Username tekshirish
-    def validate_username(self, value):
-        username = value.strip()
-        return username
+        if User.objects.filter(email=attrs['email']).exists():
+            raise serializers.ValidationError("Bu email allaqachon ro‘yxatdan o‘tgan")
 
-    # Email tekshirish
-    def validate_email(self, value):
-        email = value.strip().lower()
+        return attrs
 
-        # Faqat formatni tekshirish
-        if "@" not in email or "." not in email.split("@")[-1]:
-            raise serializers.ValidationError("Email format xato!")
-
-        return email
-
-    # User yaratish + OTP yuborish
     def create(self, validated_data):
-        # Foydalanuvchi hali yaratilmaydi
-        otp_code = generate_otp()
+        # OTP yaratamiz
+        otp_code = random.randint(100000, 999999)
+
         otp = Otp.objects.create(
-            user=validated_data["username"],
-            key=otp_code,
+            key=str(otp_code),
             by="regis",
             extra={
+                "username": validated_data["username"],
+                "phone": validated_data["phone"],
                 "email": validated_data["email"],
                 "password": validated_data["password"],
-                "full_name": validated_data.get("full_name", ""),
-                "phone": validated_data.get("phone", ""),
-                "region": validated_data.get("region", "")
             }
         )
 
-        send_otp_to_email(validated_data["email"], otp_code)
-        return {"username": validated_data["username"], "email": validated_data["email"]}
+        # Emailga OTP yuborish
+        send_mail(
+            subject="Tasdiqlash kodi",
+            message=f"Sizning OTP kodingiz: {otp_code}",
+            from_email="no-reply@example.com",
+            recipient_list=[validated_data["email"]],
+            fail_silently=False,
+        )
+
+        return {"detail": "OTP emailga yuborildi"}
 
 
-# ==============================
-# OTP tekshirish serializer
-# ==============================
-class VerifyOtpSerializer(serializers.Serializer):
-    username = serializers.CharField()
+
+
+
+class confirmOtpSerializer(serializers.Serializer):
     otp = serializers.CharField()
 
-    def validate(self, data):
-        username = data['username']
-        otp = data['otp']
-
+    def validate(self, attrs):
         try:
-            otp_obj = Otp.objects.get(user=username, key=otp, by="regis")
+            otp_obj = Otp.objects.get(
+                key=attrs["otp"],
+                by="regis",
+                is_exp=False,
+                is_conf=False
+            )
         except Otp.DoesNotExist:
-            raise serializers.ValidationError("OTP noto‘g‘ri yoki mavjud emas!")
+            raise serializers.ValidationError("OTP noto‘g‘ri yoki eskirgan")
 
-        # 3 daqiqa amal qilish muddati
         if not otp_obj.check_date():
-            otp_obj.is_exp = True
-            otp_obj.save()
-            raise serializers.ValidationError("OTP muddati tugagan!")
+            raise serializers.ValidationError("OTP muddati tugagan")
 
-        # Agar 3 marta xato bo‘lsa
-        if otp_obj.is_exp:
-            raise serializers.ValidationError("Bu OTP endi ishlamaydi!")
+        attrs["otp_obj"] = otp_obj
+        return attrs
 
-        return data
+    def create(self, validated_data):
+        otp = validated_data["otp_obj"]
+        data = otp.extra
 
-    def save(self):
-        otp_obj = Otp.objects.get(user=self.validated_data['username'], key=self.validated_data['otp'], by="regis")
-        otp_obj.confirm()  # Kod tasdiqlanganini belgilaydi
+        user = User.objects.create_user(
+            phone=data["phone"],
+            password=data["password"],
+            username=data["username"],
+            email=data["email"],
+        )
 
-        # User account-ni aktiv qilamiz
-        user = User.objects.get(username=otp_obj.user)
-        user.is_active = True
-        user.save()
+        otp.user = user
+        otp.confirm()
+
         return user
