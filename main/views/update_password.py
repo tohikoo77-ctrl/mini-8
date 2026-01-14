@@ -5,6 +5,33 @@ from main.serializers import ChangePasswordSerializer
 
 
 class ChangePasswordView(generics.UpdateAPIView):
+    """
+        Change Password API
+
+        PUT /api/change-password/
+
+        Auth required: Ha (Foydalanuvchi ro‘yxatdan o‘tgan bo‘lishi kerak)
+
+        Request body:
+        {
+            "old_password": "string",  # Hozirgi parol
+            "new_password": "string"   # Yangi parol
+        }
+
+        Response:
+        200 OK
+        {
+            "detail": "Parol muvaffaqiyatli yangilandi"
+        }
+
+        400 Bad Request (xatoliklar):
+        {
+            "old_password": ["Wrong password."]  # Agar eski parol noto‘g‘ri bo‘lsa
+        }
+
+        Notes:
+        - Foydalanuvchi faqat o‘z parolini o‘zgartirishi mumkin
+        """
     permission_classes = [permissions.IsAuthenticated]
     serializer_class = ChangePasswordSerializer
 
