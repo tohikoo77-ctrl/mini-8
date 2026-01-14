@@ -43,11 +43,6 @@ class User(AbstractBaseUser, PermissionsMixin):
     USERNAME_FIELD = "phone"
     REQUIRED_FIELDS = ["email"]
 
-    @property
-    def full_name(self):
-        """full_name property - first_name ni qaytaradi"""
-        return self.first_name or ""
-
     def __str__(self):
         if self.full_name:
             return self.full_name
@@ -57,7 +52,7 @@ class User(AbstractBaseUser, PermissionsMixin):
  
 
 class Otp(models.Model):
-    user = models.ForeignKey(User, on_delete=models.CASCADE, related_name="otps")
+    user = models.ForeignKey(User, on_delete=models.CASCADE, related_name="otps", null=True, blank=True)
     key = models.CharField(max_length=15)
     tries = models.SmallIntegerField(default=0)
 
