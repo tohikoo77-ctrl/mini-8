@@ -1,6 +1,6 @@
 from rest_framework import generics
-from ..models.product_models import Promotion
-from ..serializers import PromotionSerializer
+from main.models.product_models import Promotion
+from main.serializers.promotion_serializer import PromotionSerializer
 
 
 class PromotionList(generics.ListCreateAPIView):
@@ -12,3 +12,4 @@ class PromotionList(generics.ListCreateAPIView):
 class PromotionDetail(generics.RetrieveAPIView):
     queryset = Promotion.objects.all()
     serializer_class = PromotionSerializer
+ 
