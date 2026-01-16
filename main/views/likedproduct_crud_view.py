@@ -9,6 +9,21 @@ from main.models.product_models import LikedProduct
 from main.serializers.likedproduct_crud_serializer import LikedProductSerializer
 
 class LikedProductViewSetAPI(ModelViewSet):
+    """
+            Liked Products (Wishlist) API
+
+            list:
+            GET /api/liked-products/
+            Foydalanuvchining like (wishlist) qilgan mahsulotlari ro‘yxatini qaytaradi.
+
+            create:
+            POST /api/liked-products/
+            Mahsulotni wishlist (liked products) ga qo‘shadi.
+
+            ...
+            Faqat authenticated userlar uchun.
+            Har bir user faqat o‘z wishlistini ko‘radi.
+            """
     queryset = LikedProduct.objects.all()
     serializer_class = LikedProductSerializer
 
