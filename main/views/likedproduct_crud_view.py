@@ -8,7 +8,6 @@ from main.serializers import review_serializer
 from main.models.product_models import LikedProduct
 from main.serializers.likedproduct_crud_serializer import LikedProductSerializer
 
-# list + create  (get, post)
 class LikedProductViewSetAPI(ModelViewSet):
     queryset = LikedProduct.objects.all()
     serializer_class = LikedProductSerializer

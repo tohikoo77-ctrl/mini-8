@@ -6,7 +6,7 @@ class NewsTypeSerializer(serializers.ModelSerializer):
     class Meta:
         model = NewsType
         fields = ["id", "name"]
-
+        ref_name = "NewsTypeV1" 
 
 class NewsImageSerializer(serializers.ModelSerializer):
     class Meta:
