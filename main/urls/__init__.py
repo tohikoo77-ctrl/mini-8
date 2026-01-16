@@ -1,6 +1,5 @@
 from .user import urlpatterns as user_urlpatterns
 from .login import urlpatterns as login_urlpatterns
-from .news import urlpatterns as news_urlpatterns
 from .news2 import urlpatterns as news2_urlpatterns
 from .review import urlpatterns as review_urlpatterns
 from .adress_urls import urlpatterns as adress_urlpatterns
@@ -19,7 +18,6 @@ from .likedproduct_crud import urlpatterns as likedproduct_crud_urlpatterns
 urlpatterns = [
     *user_urlpatterns,
     *login_urlpatterns,
-    *news_urlpatterns,
     *news2_urlpatterns,
     *review_urlpatterns,
     *adress_urlpatterns,
