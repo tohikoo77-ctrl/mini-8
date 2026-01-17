@@ -25,10 +25,6 @@ class SendOTPView(APIView):
             "message": result["message"]
         }
 
-        # Faqat TEST uchun
-        if settings.DEBUG:
-            otp = Otp.objects.get(id=result["otp_id"])
-            response["test_code"] = otp.key
 
         return Response(response, status=status.HTTP_200_OK)
 
