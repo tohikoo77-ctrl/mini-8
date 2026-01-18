@@ -3,18 +3,22 @@ from django.contrib.auth import get_user_model
 import random
 from main.models import Otp
 from main.utils import generate_otp, send_otp_to_email
-
+from django.core.mail import send_mail
 
 User = get_user_model()
 
+
+def generate_otp():
+    return str(random.randint(100000, 999999))
 
 class SendOTPSerializer(serializers.Serializer):
     email = serializers.EmailField()
 
     def validate_email(self, value):
-        if not User.objects.filter(email=value).exists():
+        email = value.strip().lower()
+        if not User.objects.filter(email=email).exists():
             raise serializers.ValidationError("Bunday email bilan foydalanuvchi topilmadi!")
-        return value
+        return email
 
     def create(self, validated_data):
         email = validated_data["email"]
@@ -23,45 +27,31 @@ class SendOTPSerializer(serializers.Serializer):
         if not user.is_active:
             raise serializers.ValidationError("Akkaunt bloklangan!")
 
-        # eski login OTP larni yopamiz
         Otp.objects.filter(
             user=user,
             by="login",
             is_exp=False
         ).update(is_exp=True)
 
-        code = str(random.randint(100000, 999999))
-
+        otp_code = generate_otp()
         otp = Otp.objects.create(
             user=user,
-            key=code,
+            key=otp_code,
             by="login"
         )
 
-        # bu yerda email yuboriladi
-        
-        def send_code(self, validated_data):
-            otp_code = generate_otp()
-            otp = Otp.objects.create(
-                user=validated_data["username"],
-                key=otp_code,
-                by="login",
-                extra={
-                    "email": validated_data["email"],
-                    "password": validated_data["password"],
-                    "full_name": validated_data.get("full_name", ""),
-                    "phone": validated_data.get("phone", ""),
-                    "region": validated_data.get("region", "")
-                }
-            )
-
-            send_otp_to_email(validated_data["email"], otp_code)
-            return {"username": validated_data["username"], "email": validated_data["email"]}
+        send_mail(
+            subject="Sizning login OTP kodingiz",
+            message=f"Salom {user.username},\nSizning OTP kodingiz: {otp_code}",
+            from_email="your-email@gmail.com", 
+            recipient_list=[email],
+            fail_silently=False,
+        )
 
         return {
             "message": "Tasdiqlash kodi emailingizga yuborildi!",
-            "otp_id": otp.id
         }
+
 
 
 class VerifyOTPSerializer(serializers.Serializer):

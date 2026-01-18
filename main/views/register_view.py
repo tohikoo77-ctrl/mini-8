@@ -20,13 +20,11 @@ class RegisterAPI(APIView):
         "region": "Toshkent"
     }
     """
-
     def post(self, request):
         serializer = RegisterSerializer(data=request.data)
 
         if serializer.is_valid():
-            # serializer.save() endi dict qaytaradi, User yaratmaydi
-            data = serializer.save()
+            data = serializer.save()  # user yaratilmaydi, faqat OTP yuboriladi
             return Response({
                 "success": True,
                 "message": "Ro‘yxatdan o‘tildi! Emailga OTP yuborildi.",
@@ -46,7 +44,6 @@ class VerifyOTPAPI(APIView):
         "otp": "123456"
     }
     """
-
     def post(self, request):
         username = request.data.get("username")
         otp = request.data.get("otp")
@@ -54,11 +51,11 @@ class VerifyOTPAPI(APIView):
         if not username or not otp:
             return Response({"error": "Username va OTP talab qilinadi!"}, status=400)
 
-        # OTP topamiz
+        # OTP topamiz (string bilan filter)
         try:
             otp_obj = (
                 Otp.objects
-                .filter(user=username, is_exp=False, is_conf=False)
+                .filter(extra__username=username, is_exp=False, is_conf=False)
                 .latest("created")
             )
         except Otp.DoesNotExist:
@@ -93,6 +90,10 @@ class VerifyOTPAPI(APIView):
         user.set_password(otp_obj.extra.get("password", "defaultpassword"))
         user.is_active = True
         user.save()
+
+        # OTPni user bilan bog‘lash
+        otp_obj.user = user
+        otp_obj.save(update_fields=["user"])
 
         return Response({
             "success": True,
