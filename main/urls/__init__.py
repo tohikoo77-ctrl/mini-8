@@ -1,8 +1,5 @@
-# app/urls/__init__.py
-
-from .user import urlpatterns as user_urlpatterns
+from .user_update_info import urlpatterns as user_urlpatterns
 from .login import urlpatterns as login_urlpatterns
-from .news import urlpatterns as news_urlpatterns
 from .news2 import urlpatterns as news2_urlpatterns
 from .review import urlpatterns as review_urlpatterns
 from .adress_urls import urlpatterns as adress_urlpatterns
@@ -16,12 +13,12 @@ from .updet_password import urlpatterns as updet_password_urlpatterns
 from .category_urls import urlpatterns as category_urlpatterns
 from .home_urls import urlpatterns as home_urlpatterns
 from .likedproduct_crud import urlpatterns as likedproduct_crud_urlpatterns
+from .product_detail import urlpatterns as product_detail_urlpatterns
 
 # Barchasini bitta ro'yxatga birlashtiramiz
 urlpatterns = (
     user_urlpatterns +
     login_urlpatterns +
-    news_urlpatterns +
     news2_urlpatterns +
     review_urlpatterns +
     adress_urlpatterns +
@@ -34,6 +31,7 @@ urlpatterns = (
     updet_password_urlpatterns +
     category_urlpatterns +
     home_urlpatterns +
-    likedproduct_crud_urlpatterns
+    likedproduct_crud_urlpatterns+
+    product_detail_urlpatterns
 )
 
