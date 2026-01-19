@@ -1,17 +1,14 @@
+# main/serializers/product_sravneniya.py
 from rest_framework import serializers
 from main.models import Product
 
 class ProductCompareSerializer(serializers.ModelSerializer):
-    category = serializers.CharField(source='category.name')
-    brand = serializers.CharField(source='brand.name')
+    category_name = serializers.CharField(source='category.name', read_only=True)
+    brand_name = serializers.CharField(source='brand.name', read_only=True)
 
     class Meta:
         model = Product
         fields = [
-            'id',
-            'name',
-            'price',
-            'category',
-            'brand',
-            'in_stock'
+            'id', 'name', 'category_name', 'brand_name',
+            'unit', 'price', 'in_stock', 'quantity', 'created_at'
         ]
