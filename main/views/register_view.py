@@ -67,10 +67,6 @@ class VerifyOTPAPI(APIView):
             otp_obj.save(update_fields=['is_exp'])
             return Response({"error": "OTP muddati tugagan!"}, status=400)
 
-        # Noto‘g‘ri bo‘lsa → tries++
-        if otp_obj.key != otp:
-            otp_obj.increment_tries()
-            return Response({"error": "Noto‘g‘ri OTP!"}, status=400)
 
         # To‘g‘ri bo‘lsa → tasdiqlaymiz
         otp_obj.confirm()

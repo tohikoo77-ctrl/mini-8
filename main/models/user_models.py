@@ -10,44 +10,41 @@ class CustomUserManager(BaseUserManager):
         if not phone:
             raise ValueError("Telefon raqam majburiy")
 
-        user = self.model(
-            phone=phone,
-            **extra_fields
-        )
+        user = self.model(phone=phone, **extra_fields)
         user.set_password(password)
         user.save(using=self._db)
         return user
-
 
     def create_superuser(self, phone, password=None, **extra_fields):
         extra_fields.setdefault("is_staff", True)
         extra_fields.setdefault("is_superuser", True)
 
+        if not password:
+            raise ValueError("Superuser uchun parol majburiy")
+
         return self.create_user(phone, password, **extra_fields)
 
 
 
-class User(AbstractBaseUser, PermissionsMixin):
-    username = models.CharField(max_length=100, unique=True, verbose_name=("Username"))
-    email = models.EmailField(unique=True, verbose_name=("Email"))
-    full_name = models.CharField(max_length=200, blank=True, null=True, verbose_name=("Full Name"))
-    phone = models.CharField(max_length=20, unique=True, blank=True, null=True, verbose_name=("Telefon raqam"))
-    region = models.CharField(max_length=100, blank=True, null=True, verbose_name=("Hudud"))
 
-    is_staff = models.BooleanField(default=False,)
-    is_active = models.BooleanField(default=True,)
+class User(AbstractBaseUser, PermissionsMixin):
+    phone = models.CharField(max_length=20, unique=True, verbose_name="Telefon raqam")
+    username = models.CharField(max_length=100, blank=True, null=True)
+    email = models.EmailField(unique=True)
+    full_name = models.CharField(max_length=200, blank=True, null=True)
+    region = models.CharField(max_length=100, blank=True, null=True)
+
+    is_staff = models.BooleanField(default=False)
+    is_active = models.BooleanField(default=True)
     date_joined = models.DateTimeField(default=timezone.now)
 
     objects = CustomUserManager()
 
-    USERNAME_FIELD = "username"
+    USERNAME_FIELD = "phone"
     REQUIRED_FIELDS = ["email"]
 
     def __str__(self):
-        if self.full_name:
-            return self.full_name
-        return self.phone or self.username
-
+        return self.phone
 
  
 
@@ -97,3 +94,9 @@ class Otp(models.Model):
 
     def __str__(self):
         return f"{self.user.phone} — {self.key} ({self.get_by_display()})"
+
+
+
+
+
+
