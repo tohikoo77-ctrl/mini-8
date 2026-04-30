@@ -90,3 +90,4 @@ __marimo__/** linguist-generated=true
 media/** linguist-generated=true
 media/* linguist-generated=true
 .idea/** linguist-generated=true
+staticfiles/** linguist-generated=true

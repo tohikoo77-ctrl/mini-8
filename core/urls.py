@@ -10,6 +10,7 @@ from rest_framework_simplejwt.views import (
     TokenObtainPairView,
     TokenRefreshView,
 )
+from drf_spectacular.views import SpectacularAPIView, SpectacularSwaggerView, SpectacularRedocView
 
 schema_view = get_schema_view(
     openapi.Info(
@@ -29,23 +30,29 @@ urlpatterns = [
     path('api/token/', TokenObtainPairView.as_view(), name='token_obtain_pair'),
     path('api/token/refresh/', TokenRefreshView.as_view(), name='token_refresh'),
     path('api-token-auth/', obtain_auth_token),
+    path('schema-viewer/', include('schema_viewer.urls')),
+
+    # DRF schema and documentation
+    path('api/schema/', SpectacularAPIView.as_view(), name='schema'),
+    path('docs/', SpectacularSwaggerView.as_view(url_name='schema'), name='swagger-ui'),
+    path('redoc/', SpectacularRedocView.as_view(url_name='schema'), name='redoc'),
 
 #===============================================
 # Swagger
 #===============================================
     
     re_path(
-        r'^swagger(?P<format>\.json|\.yaml)$',
+        r'^yasg(?P<format>\.json|\.yaml)$',
         schema_view.without_ui(cache_timeout=0),
         name='schema-json'
     ),
     path(
-        'docs/',
+        'yasg-swagger/',
         schema_view.with_ui('swagger', cache_timeout=0),
         name='schema-swagger-ui'
     ),
     path(
-        'redoc/',
+        'yasg-redoc/',
         schema_view.with_ui('redoc', cache_timeout=0),
         name='schema-redoc'
     ),
