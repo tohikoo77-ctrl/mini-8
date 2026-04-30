@@ -333,7 +333,7 @@ class Review(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
-        return f"Review by {self.author.full_name or self.author.phone or self.author.username} for {self.product.name}"
+        return f"Review by {self.author.full_name or self.author.phone or self.author.full_name} for {self.product.name}"
 
 # ===========================================
 # liked products modeli  

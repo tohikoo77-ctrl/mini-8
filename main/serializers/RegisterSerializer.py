@@ -4,21 +4,32 @@ from main.utils import generate_otp, send_otp_to_email
 
 
 class RegisterSerializer(serializers.Serializer):
-    username = serializers.CharField()
     email = serializers.EmailField()
+    phone = serializers.CharField()
+    full_name = serializers.CharField()
+    region = serializers.CharField()
     password = serializers.CharField(write_only=True, min_length=6)
-    full_name = serializers.CharField(required=False, allow_blank=True)
-    phone = serializers.CharField(required=False, allow_blank=True)
-    region = serializers.CharField(required=False, allow_blank=True)
-
-    def validate_username(self, value):
-        return value.strip()
+    confirm_password = serializers.CharField(write_only=True, min_length=6)
 
     def validate_email(self, value):
         email = value.strip().lower()
         if User.objects.filter(email=email).exists():
             raise serializers.ValidationError("Bu email allaqachon ro‘yxatdan o‘tgan")
         return email
+
+    def validate(self, attrs):
+        # password match
+        if attrs["password"] != attrs["confirm_password"]:
+            raise serializers.ValidationError({
+                "confirm_password": "Parollar mos kelmadi"
+            })
+
+        # optional: clean fields
+        attrs["full_name"] = attrs["full_name"].strip()
+        attrs["phone"] = attrs["phone"].strip()
+        attrs["region"] = attrs["region"].strip()
+
+        return attrs
 
     def create(self, validated_data):
         otp_code = 123456
@@ -27,7 +38,7 @@ class RegisterSerializer(serializers.Serializer):
         Otp.objects.filter(
             by="regis",
             is_exp=False,
-            extra__username=validated_data["username"]
+            extra__phone=validated_data["phone"]
         ).update(is_exp=True)
 
         # Yangi OTP yaratish
@@ -36,12 +47,11 @@ class RegisterSerializer(serializers.Serializer):
             key=otp_code,
             by="regis",
             extra={
-                "username": validated_data["username"],
                 "email": validated_data["email"],
                 "password": validated_data["password"],
-                "full_name": validated_data.get("full_name", ""),
-                "phone": validated_data.get("phone", ""),
-                "region": validated_data.get("region", ""),
+                "full_name": validated_data["full_name"],
+                "phone": validated_data["phone"],
+                "region": validated_data["region"],
             }
         )
 
@@ -49,7 +59,7 @@ class RegisterSerializer(serializers.Serializer):
         send_otp_to_email(validated_data["email"], otp_code)
 
         return {
-            "username": validated_data["username"],
+            "full_name": validated_data["full_name"],
             "email": validated_data["email"],
             "message": "OTP emailga yuborildi"
         }
@@ -58,7 +68,7 @@ class RegisterSerializer(serializers.Serializer):
 # OTP tekshirish serializer
 # ==============================
 class VerifyOtpSerializer(serializers.Serializer):
-    username = serializers.CharField()
+    full_name = serializers.CharField()
     otp = serializers.CharField()
 
     def validate(self, data):
@@ -67,7 +77,7 @@ class VerifyOtpSerializer(serializers.Serializer):
                 by="regis",
                 key=data["otp"],
                 is_exp=False,
-                extra__username=data["username"]
+                extra__full_name=data["full_name"]
             )
         except Otp.DoesNotExist:
             raise serializers.ValidationError("OTP noto‘g‘ri yoki mavjud emas")
@@ -82,19 +92,18 @@ class VerifyOtpSerializer(serializers.Serializer):
         otp_obj = Otp.objects.get(
             by="regis",
             key=self.validated_data["otp"],
-            extra__username=self.validated_data["username"]
+            extra__full_name=self.validated_data["full_name"]
         )
 
         data = otp_obj.extra
 
         # User yaratish
         user = User.objects.create_user(
-            username=data["username"],
             email=data["email"],
             password=data["password"],
-            full_name=data.get("full_name", ""),
-            phone=data.get("phone", ""),
-            region=data.get("region", ""),
+            full_name=data["full_name"],
+            phone=data["phone"],
+            region=data["region"],
             is_active=True
         )
 

@@ -210,3 +210,4 @@ media/
 media/*
 .idea/
 staticfiles/
+playground/

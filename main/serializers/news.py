@@ -15,11 +15,11 @@ class NewsImageSerializer(serializers.ModelSerializer):
 
 
 class NewsCommentSerializer(serializers.ModelSerializer):
-    author_username = serializers.CharField(source="author.username", read_only=True)
+    author_full_name = serializers.CharField(source="author.full_name", read_only=True)
 
     class Meta:
         model = NewsComment
-        fields = ["id", "author_username", "content", "created_at"]
+        fields = ["id", "author_full_name", "content", "created_at"]
 
 
 class NewsListSerializer(serializers.ModelSerializer):

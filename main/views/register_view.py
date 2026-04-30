@@ -12,7 +12,6 @@ class RegisterAPI(APIView):
     Ro'yxatdan o'tish:
     POST /register/
     {
-        "username": "javlon",
         "email": "test@gmail.com",
         "password": "123456",
         "full_name": "Javlon",
@@ -29,7 +28,7 @@ class RegisterAPI(APIView):
                 "success": True,
                 "message": "Ro‘yxatdan o‘tildi! Emailga OTP yuborildi.",
                 "email": data["email"],
-                "username": data["username"]
+                "full_name": data["full_name"]
             }, status=status.HTTP_201_CREATED)
 
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
@@ -40,22 +39,22 @@ class VerifyOTPAPI(APIView):
     OTP Tasdiqlash:
     POST /verify-otp/
     {
-        "username": "javlon",
+        "full_name": "javlon",
         "otp": "123456"
     }
     """
     def post(self, request):
-        username = request.data.get("username")
+        full_name = request.data.get("full_name")
         otp = request.data.get("otp")
 
-        if not username or not otp:
+        if not full_name or not otp:
             return Response({"error": "Username va OTP talab qilinadi!"}, status=400)
 
         # OTP topamiz (string bilan filter)
         try:
             otp_obj = (
                 Otp.objects
-                .filter(extra__username=username, is_exp=False, is_conf=False)
+                .filter(extra__full_name=full_name, is_exp=False, is_conf=False)
                 .latest("created")
             )
         except Otp.DoesNotExist:
@@ -73,7 +72,7 @@ class VerifyOTPAPI(APIView):
 
         # Agar user hali bazada bo‘lmasa, yaratamiz
         user, created = User.objects.get_or_create(
-            username=username,
+            full_name=full_name,
             defaults={
                 "email": otp_obj.extra["email"],
                 "full_name": otp_obj.extra.get("full_name", ""),

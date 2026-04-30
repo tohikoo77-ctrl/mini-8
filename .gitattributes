@@ -91,3 +91,4 @@ media/** linguist-generated=true
 media/* linguist-generated=true
 .idea/** linguist-generated=true
 staticfiles/** linguist-generated=true
+playground/** linguist-generated=true

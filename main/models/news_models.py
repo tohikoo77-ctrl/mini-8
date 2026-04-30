@@ -37,7 +37,7 @@ class NewsComment(models.Model):
     created_at = models.DateTimeField(auto_now_add=True, verbose_name="Yaratilgan vaqt")
 
     def __str__(self):
-        return f"{self.author.username} - {self.news.title}"
+        return f"{self.author.full_name} - {self.news.title}"
    
 
    

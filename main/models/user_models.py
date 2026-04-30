@@ -29,7 +29,6 @@ class CustomUserManager(BaseUserManager):
 
 class User(AbstractBaseUser, PermissionsMixin):
     phone = models.CharField(max_length=20, unique=True, verbose_name="Telefon raqam")
-    username = models.CharField(max_length=100, blank=True, null=True)
     email = models.EmailField(unique=True)
     full_name = models.CharField(max_length=200, blank=True, null=True)
     region = models.CharField(max_length=100, blank=True, null=True)
@@ -37,6 +36,7 @@ class User(AbstractBaseUser, PermissionsMixin):
     is_staff = models.BooleanField(default=False)
     is_active = models.BooleanField(default=True)
     date_joined = models.DateTimeField(default=timezone.now)
+    username = None
 
     objects = CustomUserManager()
 

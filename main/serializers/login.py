@@ -42,7 +42,7 @@ class SendOTPSerializer(serializers.Serializer):
 
         send_mail(
             subject="Sizning login OTP kodingiz",
-            message=f"Salom {user.username},\nSizning OTP kodingiz: {otp_code}",
+            message=f"Salom {user.full_name},\nSizning OTP kodingiz: {otp_code}",
             from_email="your-email@gmail.com", 
             recipient_list=[email],
             fail_silently=False,
