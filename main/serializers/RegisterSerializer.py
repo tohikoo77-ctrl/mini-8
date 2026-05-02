@@ -32,7 +32,7 @@ class RegisterSerializer(serializers.Serializer):
         return attrs
 
     def create(self, validated_data):
-        otp_code = 123456
+        otp_code = generate_otp(4)
 
         # eski OTP larni bekor qilamiz
         Otp.objects.filter(
